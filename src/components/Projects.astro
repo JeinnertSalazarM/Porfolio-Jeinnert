@@ -7,32 +7,65 @@ import Html from "../icons/Html.astro";
 import JavaScript from "../icons/JavaScript.astro";
 import Mysql from "../icons/Mysql.astro";
 import Tailwind from "../icons/Tailwind.astro";
+import Php from "../icons/Php.astro";
+import PostgreSQL from "../icons/PostgreSQL.astro";
 
+// Solo importan `name` e `icon`. Los colores de fondo ya no se usan.
 const TAGS = {
-  HTML: { name: "HTML", class: "bg-orange-500 text-white", icon: Html },
-  Bootstrap: {
-    name: "Bootstrap",
-    class: "bg-purple-500 text-white",
-    icon: Boostrap,
-  },
-  CSS: { name: "CSS", class: "bg-blue-500 text-white", icon: CSS },
-  TailwindCSS: {
-    name: "TailwindCSS",
-    class: "bg-blue-400 text-white",
-    icon: Tailwind,
-  },
-  JavaScript: {
-    name: "JavaScript",
-    class: "bg-yellow-500 text-white",
-    icon: JavaScript,
-  },
-  Django: { name: "Django", class: "bg-green-400 text-white", icon: Django },
-  Mysql: { name: "MySQL", class: "bg-blue-400 text-white", icon: Mysql },
-  Astro: { name: "Astro", class: "bg-purple-600 text-white", icon: Astroicon },
+  HTML: { name: "HTML", icon: Html },
+  Bootstrap: { name: "Bootstrap", icon: Boostrap },
+  CSS: { name: "CSS", icon: CSS },
+  TailwindCSS: { name: "TailwindCSS", icon: Tailwind },
+  JavaScript: { name: "JavaScript", icon: JavaScript },
+  Django: { name: "Django", icon: Django },
+  Mysql: { name: "MySQL", icon: Mysql },
+  PostgreSQL: { name: "PostgreSQL", icon: PostgreSQL },
+  Php: { name: "PHP", icon: Php },
+  Astro: { name: "Astro", icon: Astroicon },
 };
 
+// En `images` puedes poner todas las capturas que quieras.
+// La primera se muestra grande y las demás como miniaturas.
+// Orden: del más reciente al más antiguo.
 const PROJECTS = [
   {
+    // Oct 2025 - Dic 2025
+    title: "Lawyers Cases - Gestión de Casos Legales",
+    description:
+      "Aplicación web para la gestión de casos legales, desarrollada durante mis prácticas profesionales en IngeSoftware. Participé en el desarrollo de módulos frontend y backend, integrando servicios y bases de datos para nuevas funcionalidades. También brindé soporte técnico, corrigiendo errores reportados por los usuarios, y colaboré en el mantenimiento y la optimización del código con buenas prácticas y control de versiones con Git.",
+    images: [],
+    tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.Php, TAGS.PostgreSQL],
+  },
+
+  {
+    // Abr 2025 - Jul 2025
+    title: "Sistema de Inventario de Alimento para Piscicultura",
+    description:
+      "Aplicación diseñada para automatizar el control de bultos de alimento en operaciones piscícolas, permitiendo registrar ingresos, consumos y generar reportes en tiempo real. La interfaz organiza los productos por tipo de pellet, facilitando el seguimiento por tamaño y lote. Incluye alertas automáticas de bajo stock y opciones de exportación a Excel para mejorar la trazabilidad. El sistema elimina el uso de cuadernos físicos y agiliza la consulta y gestión del inventario diario.",
+    images: [
+      "/projects/inicio.webp",
+      "/projects/panel.webp",
+      "/projects/inventario.webp",
+      "/projects/inventario_agregar.webp",
+      "/projects/alimentacion.webp",
+      "/projects/alimentacion_agregar.webp",
+      "/projects/consumo.webp",
+    ],
+    tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.TailwindCSS, TAGS.Mysql],
+  },
+
+  {
+    // Ene 2025 - Abr 2025
+    title:
+      "Aplicación Web para Registro de Parámetros de Lagos en Piscicultura",
+    description:
+      "Aplicación desarrollada para registrar diariamente valores de pH, temperatura, oxígeno disuelto y turbidez en lagos piscícolas. Incluye una vista con gráficos históricos generados con Chart.js para analizar la evolución de los parámetros y detectar variaciones críticas. El sistema reduce tareas manuales de monitoreo de más de 2 horas a menos de 10 minutos al día, facilitando un control ambiental más ágil y preciso en el cultivo.",
+    images: ["/projects/parametros_main.webp"],
+    tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.TailwindCSS, TAGS.Mysql],
+  },
+
+  {
+    // Ago 2024 - Dic 2024
     title: "Gestor de Proyectos",
     description:
       "Aplicación web desarrollada con Django para organizar y gestionar proyectos de manera eficiente. Permite crear, supervisar y visualizar el progreso de proyectos en tiempo real, con una interfaz intuitiva y responsive diseñada con Bootstrap. Ideal para equipos que buscan simplicidad y control en sus procesos.",
@@ -46,23 +79,6 @@ const PROJECTS = [
       TAGS.Mysql,
     ],
   },
-
-  {
-    title:
-      "Aplicación Web para Registro de Parámetros de Lagos en Piscicultura",
-    description:
-      "Aplicación desarrollada para registrar diariamente valores de pH, temperatura, oxígeno disuelto y turbidez en lagos piscícolas. Incluye una vista con gráficos históricos generados con Chart.js para analizar la evolución de los parámetros y detectar variaciones críticas. El sistema reduce tareas manuales de monitoreo de más de 2 horas a menos de 10 minutos al día, facilitando un control ambiental más ágil y preciso en el cultivo.",
-    images: ["/projects/parametros_main.webp"],
-    tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.TailwindCSS, TAGS.Mysql],
-  },
-
-  {
-    title: "Sistema de Inventario de Alimento para Piscicultura",
-    description:
-      "Aplicación diseñada para automatizar el control de bultos de alimento en operaciones piscícolas, permitiendo registrar ingresos, consumos y generar reportes en tiempo real. La interfaz organiza los productos por tipo de pellet, facilitando el seguimiento por tamaño y lote. Incluye alertas automáticas de bajo stock y opciones de exportación a Excel para mejorar la trazabilidad. El sistema elimina el uso de cuadernos físicos y agiliza la consulta y gestión del inventario diario.",
-    images: ["/projects/inventario_piscicola1.webp"],
-    tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.TailwindCSS, TAGS.Mysql],
-  },
 ];
 ---
 
@@ -70,11 +86,13 @@ const PROJECTS = [
   .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(0 0 0 / 0.7);
+    background: rgba(0 0 0 / 0.85);
     display: none;
     justify-content: center;
     align-items: center;
+    padding: 1rem;
     z-index: 50;
+    cursor: zoom-out;
   }
 
   .modal-bg.active {
@@ -82,68 +100,205 @@ const PROJECTS = [
   }
 
   .modal-img {
-    max-width: 90vw;
+    max-width: 95vw;
     max-height: 90vh;
-    border-radius: 10px;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgba(255 255 255 / 0.1);
   }
 
-  .modal-bg.close-area {
+  .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9999px;
+    background: rgba(255 255 255 / 0.1);
+    color: white;
+    font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
+  }
+
+  .modal-nav:hover {
+    background: rgba(255 255 255 / 0.2);
+  }
+
+  .modal-nav:focus-visible {
+    outline: 2px solid #86efac;
+  }
+
+  .modal-nav[hidden],
+  .modal-count[hidden] {
+    display: none;
+  }
+
+  #modal-prev {
+    left: 1rem;
+  }
+
+  #modal-next {
+    right: 1rem;
+  }
+
+  .modal-count {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(0 0 0 / 0.6);
+    color: rgba(255 255 255 / 0.8);
+    font-size: 0.875rem;
   }
 </style>
 
-<div id="img-modal" class="modal-bg close-area">
-  <img id="modal-img" class="modal-img" />
+<div
+  id="img-modal"
+  class="modal-bg"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Vista ampliada de la captura"
+>
+  <button type="button" id="modal-prev" class="modal-nav" aria-label="Captura anterior" hidden>‹</button>
+  <img id="modal-img" class="modal-img" alt="" />
+  <button type="button" id="modal-next" class="modal-nav" aria-label="Captura siguiente" hidden>›</button>
+  <span id="modal-count" class="modal-count" hidden></span>
 </div>
 
-{
-  PROJECTS.map(({ title, description, images, tags }) => (
-    <article class="mt-10">
-      <h3 class="mx-3 mb-3 font-semibold text-green-300 text-2xl">{title}</h3>
+<div>
+  {
+    PROJECTS.map(({ title, description, images, tags }, projectIndex) => {
+      const [main, ...rest] = images;
+      const restCols =
+        rest.length === 1
+          ? "grid-cols-1"
+          : rest.length === 2
+            ? "grid-cols-2"
+            : "grid-cols-3";
 
-      <p class="opacity-80 m-3 mb-4 text-white text-lg text-pretty">
-        {description}
-      </p>
+      return (
+        <article class="gap-6 lg:gap-10 grid lg:grid-cols-5 py-10 border-t border-white/10 first:border-t-0 first:pt-0">
+          <div class={images.length > 0 ? "lg:col-span-3" : "lg:col-span-5"}>
+            <h3 class="font-semibold text-green-300 text-2xl text-balance">
+              {title}
+            </h3>
 
-      <ul class="flex flex-row flex-wrap justify-center gap-2 mb-4">
-        {tags.map((tag) => (
-          <li>
-            <span
-              class={`opacity-80 flex items-center flex-row gap-2 p-2 px-2 rounded-full text-xs ${tag.class}`}
-            >
-              <tag.icon />
-              {tag.name}
-            </span>
-          </li>
-        ))}
-      </ul>
+            <p class="mt-3 max-w-prose text-white/75 text-base leading-relaxed text-pretty">
+              {description}
+            </p>
 
-      <div class="gap-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-4">
-        {images.map((img) => (
-          <img
-            class="shadow-2xl shadow-white/10 rounded cursor-pointer"
-            src={img}
-            alt="Captura del Proyecto"
-            data-img={img}
-          />
-        ))}
-      </div>
-    </article>
-  ))
-}
+            {tags.length > 0 && (
+              <ul class="gap-x-6 gap-y-3 grid grid-cols-2 sm:grid-cols-3 mt-6 pt-5 border-t border-white/10 max-w-prose">
+                {tags.map((tag) => (
+                  <li class="flex items-center gap-2.5 text-white/70 text-sm">
+                    <span class="flex shrink-0 [&>svg]:w-5 [&>svg]:h-5">
+                      <tag.icon />
+                    </span>
+                    {tag.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {main && (
+            <div class="content-start gap-3 grid lg:col-span-2">
+              <button
+                type="button"
+                class="group block border border-white/10 focus-visible:outline-2 focus-visible:outline-green-300 rounded-lg overflow-hidden cursor-zoom-in"
+                data-img={main}
+                data-group={projectIndex}
+                data-alt={`Captura de ${title}`}
+                aria-label={`Ampliar captura de ${title}`}
+              >
+                <img
+                  class="w-full aspect-[4/3] object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                  src={main}
+                  alt={`Captura de ${title}`}
+                  loading="lazy"
+                />
+              </button>
+
+              {rest.length > 0 && (
+                <div class={`grid gap-3 ${restCols}`}>
+                  {rest.map((img, i) => (
+                    <button
+                      type="button"
+                      class="group block border border-white/10 focus-visible:outline-2 focus-visible:outline-green-300 rounded-lg overflow-hidden cursor-zoom-in"
+                      data-img={img}
+                      data-group={projectIndex}
+                      data-alt={`Captura ${i + 2} de ${title}`}
+                      aria-label={`Ampliar captura ${i + 2} de ${title}`}
+                    >
+                      <img
+                        class="w-full aspect-video object-cover object-top group-hover:scale-[1.05] transition-transform duration-300"
+                        src={img}
+                        alt={`Captura ${i + 2} de ${title}`}
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </article>
+      );
+    })
+  }
+</div>
 
 <script>
-  const modal = document.getElementById("img-modal");
-  const modalImg = document.getElementById("modal-img");
+  const modal = document.getElementById("img-modal") as HTMLElement;
+  const modalImg = document.getElementById("modal-img") as HTMLImageElement;
+  const prevBtn = document.getElementById("modal-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("modal-next") as HTMLButtonElement;
+  const counter = document.getElementById("modal-count") as HTMLElement;
+
+  let group: HTMLElement[] = [];
+  let index = 0;
+
+  const show = (i: number) => {
+    index = (i + group.length) % group.length;
+    const el = group[index];
+    modalImg.src = el.dataset.img ?? "";
+    modalImg.alt = el.dataset.alt ?? "";
+    counter.textContent = `${index + 1} / ${group.length}`;
+  };
+
+  const openModal = (trigger: HTMLElement) => {
+    group = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        `[data-group="${trigger.dataset.group}"]`
+      )
+    );
+    const multiple = group.length > 1;
+    prevBtn.hidden = nextBtn.hidden = counter.hidden = !multiple;
+    show(group.indexOf(trigger));
+    modal.classList.add("active");
+  };
+
+  const closeModal = () => modal.classList.remove("active");
 
   document.addEventListener("click", (e) => {
-    if (e.target.matches("img[data-img]")) {
-      modalImg.src = e.target.dataset.img;
-      modal.classList.add("active");
-    }
+    const target = e.target as HTMLElement;
+    const trigger = target.closest<HTMLElement>("[data-img]");
 
-    if (e.target === modal) {
-      modal.classList.remove("active");
-    }
+    if (trigger) return openModal(trigger);
+    if (target.closest("#modal-prev")) return show(index - 1);
+    if (target.closest("#modal-next")) return show(index + 1);
+    if (target === modal || target === modalImg) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("active")) return;
+    if (e.key === "Escape") closeModal();
+    if (group.length > 1 && e.key === "ArrowLeft") show(index - 1);
+    if (group.length > 1 && e.key === "ArrowRight") show(index + 1);
   });
 </script>

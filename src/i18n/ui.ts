@@ -14,20 +14,22 @@ export const labels = {
     "nav.contact": "Contacto",
     //main
     "main.badge": "Disponible para trabajar",
-    "main.title": "Hola, soy Jeinnert",
+    "main.title": "Jeinnert Salazar",
+    "main.cv": "Descargar CV",
 
     "main.projects": "Proyectos",
     "main.experience": "Experiencia",
     "main.stack": "Tecnologías",
 
     //Description
-    "desc.span1": "Desarrollador Fullstack",
-    "desc.span2":
-      "de Colombia, apasionado por crear soluciones innovadoras con diseño intuitivo y funcionalidad robusta.",
-    "desc.span3": "Especialista",
-    "desc.span4": "en tecnologías modernas y",
-    "desc.span5": "comprometido",
-    "desc.span6": "en el desarrollo de productos de alta calidad. ",
+    "desc.span1": "Ingeniero de Software",
+    "desc.span2": "del Huila, Colombia, con experiencia en desarrollo",
+    "desc.span3": "Full Stack",
+    "desc.span4":
+      "y en soporte técnico de redes y fibra óptica. Creo aplicaciones web que",
+    "desc.span5": "automatizan procesos",
+    "desc.span6":
+      "y resuelven necesidades reales. Tengo experiencia en el sector agropecuario, automatizando registros, seguimiento de datos y generación de reportes.",
   },
   en: {
     //metatitle
@@ -37,22 +39,23 @@ export const labels = {
     "nav.experience": "Experience",
     "nav.stack": "Stack",
     "nav.contact": "Contact",
-    //
     //main
     "main.badge": "Available for work",
-    "main.title": "Hi, I'm Jeinnert",
+    "main.title": "Jeinnert Salazar",
+    "main.cv": "Download CV",
 
     "main.projects": "Projects",
     "main.experience": "Experience",
     "main.stack": "Stack",
 
     //Description
-    "desc.span1": "Fullstack Developer",
-    "desc.span2":
-      "from Colombia, passionate about creating innovative solutions with intuitive design and robust functionality.",
-    "desc.span3": "Especialist",
-    "desc.span4": "in modern technologies and ",
-    "desc.span5": " engaged",
-    "desc.span6": "in the development of high-quality products. ",
+    "desc.span1": "Software Engineer",
+    "desc.span2": "from Huila, Colombia, with experience in",
+    "desc.span3": "Full Stack",
+    "desc.span4":
+      "development and field support for networks and fiber optics. I build web apps that",
+    "desc.span5": "automate processes",
+    "desc.span6":
+      "and solve real needs. I have experience in the agricultural sector, automating data entry, tracking, and reporting.",
   },
 };
