@@ -1,0 +1,71 @@
+---
+import { getLang, useTranslations } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const translateLabels = useTranslations(lang);
+
+const EDUCATION = [
+  {
+    title: { es: "Ingeniero de Software", en: "Software Engineer" },
+    school: "Fundación Escuela Tecnológica de Neiva (FET)",
+    year: "2026",
+  },
+  {
+    title: {
+      es: "Tecnólogo en Desarrollo de Sistemas Informáticos y Redes",
+      en: "Technologist in Computer Systems Development and Networks",
+    },
+    school: "FET Neiva",
+    year: "2024",
+  },
+  {
+    title: {
+      es: "Técnico Profesional en Soportes de Sistemas Informáticos y Redes",
+      en: "Professional Technician in Computer Systems and Network Support",
+    },
+    school: "FET Neiva",
+    year: "2022",
+  },
+];
+
+const CERTIFICATIONS = [
+  {
+    es: "Diplomado en Gerencia de Proyectos de Software",
+    en: "Diploma course in Software Project Management",
+  },
+  {
+    es: "Generative AI: Prompt Engineering",
+    en: "Generative AI: Prompt Engineering",
+  },
+  {
+    es: "Seminario en Pruebas de Calidad de Software",
+    en: "Seminar on Software Quality Testing",
+  },
+  {
+    es: "Seminario en Seguridad Informática",
+    en: "Seminar on Computer Security",
+  },
+  { es: "Certificado de Inglés B1", en: "English Certificate, B1 level" },
+];
+---
+
+<ul class="flex flex-col gap-y-6">
+  {
+    EDUCATION.map(({ title, school, year }) => (
+      <li class="flex justify-between items-baseline gap-x-6">
+        <div>
+          <h3 class="font-semibold text-white text-lg">{title[lang]}</h3>
+          <p class="opacity-70 text-white text-sm">{school}</p>
+        </div>
+        <span class="opacity-60 text-white text-sm">{year}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<h3 class="mt-10 mb-4 font-semibold text-green-300 text-lg">
+  {translateLabels("edu.certifications")}
+</h3>
+<ul class="gap-x-8 gap-y-2 grid sm:grid-cols-2 pl-5 text-white/80 list-disc">
+  {CERTIFICATIONS.map((certification) => <li>{certification[lang]}</li>)}
+</ul>

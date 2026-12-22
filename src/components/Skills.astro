@@ -1,4 +1,5 @@
 ---
+import { getLang, useTranslations } from "../i18n/utils";
 import Angular from "../icons/Angular.astro";
 import Astroicon from "../icons/Astroicon.astro";
 import Boostrap from "../icons/Boostrap.astro";
@@ -8,12 +9,19 @@ import Html from "../icons/Html.astro";
 
 import JavaScript from "../icons/JavaScript.astro";
 import Mysql from "../icons/Mysql.astro";
+import Network from "../icons/Network.astro";
+import Php from "../icons/Php.astro";
+import PostgreSQL from "../icons/PostgreSQL.astro";
 import Python from "../icons/Python.astro";
 import Tailwind from "../icons/Tailwind.astro";
+
+const lang = getLang(Astro.currentLocale);
+const translateLabels = useTranslations(lang);
+const fiber = lang === "en" ? "Fiber optics" : "Fibra óptica";
 ---
 
-<nav class="flex flex-row justify-center gap-x-5 xl:gap-x-10 opacity-80">
-  <ul class="flex flex-col justify-center items-center gap-y-2 text-center">
+<nav class="flex flex-row flex-wrap justify-center gap-x-5 gap-y-10 xl:gap-x-10 opacity-80">
+  <ul class="flex flex-col items-center gap-y-2 text-center">
     <h2 class="mb-5 font-bold text-2xl text-green-300">Frontend</h2>
 
     <ul
@@ -26,7 +34,7 @@ import Tailwind from "../icons/Tailwind.astro";
     <ul
       class="flex md:flex-row lg:flex-row xl:flex-row flex-col gap-y-2 text-white"
     >
-      <li><Boostrap class="size-20" />Boostrap</li>
+      <li><Boostrap class="size-20" />Bootstrap</li>
       <li><Tailwind class="size-20" />Tailwind</li>
       <li><Astroicon class="size-20" />Astro</li>
       <li><Angular class="size-20" />Angular</li>
@@ -38,10 +46,19 @@ import Tailwind from "../icons/Tailwind.astro";
 
     <li><Python class="size-20" />Python</li>
     <li><Django class="size-20" />Django</li>
+    <li><Php class="size-20" />PHP</li>
   </ul>
 
   <ul class="flex flex-col gap-y-2 text-center text-white">
     <h2 class="mb-5 font-semibold text-2xl text-green-300">DB</h2>
     <li><Mysql class="size-20" />MySQL</li>
+    <li><PostgreSQL class="p-2 size-20" />PostgreSQL</li>
+  </ul>
+
+  <ul class="flex flex-col items-center gap-y-2 text-center text-white">
+    <h2 class="mb-5 font-semibold text-2xl text-green-300">
+      {translateLabels("skills.networks")}
+    </h2>
+    <li><Network class="size-20" />{fiber}</li>
   </ul>
 </nav>

@@ -11,6 +11,7 @@ export const labels = {
     "nav.projects": "Proyectos",
     "nav.experience": "Experiencia",
     "nav.stack": "Tecnologías",
+    "nav.education": "Formación",
     "nav.contact": "Contacto",
     //main
     "main.badge": "Disponible para trabajar",
@@ -20,6 +21,14 @@ export const labels = {
     "main.projects": "Proyectos",
     "main.experience": "Experiencia",
     "main.stack": "Tecnologías",
+    "main.education": "Formación",
+    "main.photo": "Foto de Jeinnert Salazar",
+    "main.whatsapp":
+      "Hola, vi tu portafolio y me gustaría trabajar contigo",
+
+    "edu.certifications": "Certificaciones",
+    "skills.networks": "Redes",
+    "footer.rights": "Todos los derechos reservados.",
 
     //Description
     "desc.span1": "Ingeniero de Software",
@@ -38,15 +47,24 @@ export const labels = {
     "nav.projects": "Projects",
     "nav.experience": "Experience",
     "nav.stack": "Stack",
+    "nav.education": "Education",
     "nav.contact": "Contact",
     //main
     "main.badge": "Available for work",
     "main.title": "Jeinnert Salazar",
-    "main.cv": "Download CV",
+    "main.cv": "Download CV (Spanish)",
 
     "main.projects": "Projects",
     "main.experience": "Experience",
     "main.stack": "Stack",
+    "main.education": "Education",
+    "main.photo": "Photo of Jeinnert Salazar",
+    "main.whatsapp":
+      "Hi, I saw your portfolio and I would like to work with you",
+
+    "edu.certifications": "Certifications",
+    "skills.networks": "Networks",
+    "footer.rights": "All rights reserved.",
 
     //Description
     "desc.span1": "Software Engineer",
