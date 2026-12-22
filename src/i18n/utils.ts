@@ -6,3 +6,7 @@ export function useTranslations(lang: keyof typeof labels) {
     return labels[lang][key] || labels[defaultLang][key];
   };
 }
+
+export function getLang(locale: string | undefined): keyof typeof labels {
+  return locale === "en" ? "en" : "es";
+}

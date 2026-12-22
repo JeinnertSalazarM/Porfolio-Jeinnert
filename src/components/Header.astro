@@ -1,18 +1,15 @@
 ---
-import type { languageList } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { EMAIL } from "../data";
+import { getLang, useTranslations } from "../i18n/utils";
 
-const currentLang = Astro.currentLocale || "es";
-const translateLabels = useTranslations(
-  currentLang as keyof typeof languageList
-);
+const translateLabels = useTranslations(getLang(Astro.currentLocale));
 ---
 
 <header
   id="navbar"
   class="top-0 z-10 sticky flex flex-wrap justify-center items-center py-5 md:w-[1120px] lg:w-[1120] xl:w-full text-white md:text-1xl text-sm transition-all duration-300"
 >
-  <nav class="flex flex-row gap-x-3 xl:gap-x-10 opacity-80">
+  <nav class="flex flex-row flex-wrap justify-center gap-x-3 xl:gap-x-10 opacity-80">
     <a class="hover:text-green-300" href="#proyectos">
       {translateLabels("nav.projects")}</a
     >
@@ -22,7 +19,10 @@ const translateLabels = useTranslations(
     <a class="hover:text-green-300" href="#tecnologias"
       >{translateLabels("nav.stack")}</a
     >
-    <a class="hover:text-green-300" href="mailto:stevensalazsr@gmail.com"
+    <a class="hover:text-green-300" href="#formacion"
+      >{translateLabels("nav.education")}</a
+    >
+    <a class="hover:text-green-300" href={`mailto:${EMAIL}`}
       >{translateLabels("nav.contact")}</a
     >
   </nav>

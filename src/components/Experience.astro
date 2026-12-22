@@ -1,47 +1,90 @@
 ---
-const EXPERIENCE = [
-  {
-    title: "Técnico Integral de Servicios",
-    company: "Tabasco OC",
-    date: "Junio 2026 - Presente",
-    description:
-      "Instalación y mantenimiento de servicios de fibra óptica y telecomunicaciones. Diagnóstico y solución de incidencias técnicas en campo, y ejecución de mantenimientos preventivos y correctivos verificando el correcto funcionamiento de los servicios.",
-  },
-  {
-    title: "Desarrollador Full Stack (Prácticas Profesionales)",
-    company: "Lawyers Cases - IngeSoftware",
-    date: "Octubre 2025 - Diciembre 2025",
-    description:
-      "Desarrollo de módulos frontend y backend para una aplicación de gestión de casos legales, integrando servicios y bases de datos. Soporte técnico y corrección de errores reportados por usuarios, además de mantenimiento y optimización del código con buenas prácticas y control de versiones con Git.",
-  },
-  {
-    title: "Desarrollador Full Stack",
-    company: "Sistema de Inventario de Alimento para Peces - Fondo Ganadero",
-    date: "Abril 2025 - Julio 2025",
-    description:
-      "Aplicación web que automatiza el control de inventario de alimento para peces: registro de ingresos y consumos, clasificación por tipo de pellet, tamaño y lote, reportes en tiempo real, alertas de stock crítico y exportación a Excel. Reemplazó por completo los cuadernos físicos y redujo en más de un 90 % el tiempo de consulta del inventario.",
-  },
-  {
-    title: "Desarrollador Full Stack",
-    company:
-      "Plataforma de Registro de Parámetros de Lagos - Fondo Ganadero",
-    date: "Enero 2025 - Abril 2025",
-    description:
-      "Aplicación web para registrar a diario el pH, la temperatura, el oxígeno y la turbidez de los lagos de cultivo de peces, con gráficos históricos en Chart.js. Redujo el tiempo de recolección y análisis de datos de más de 2 horas a menos de 10 minutos diarios y permite detectar anomalías y ajustar las condiciones de cultivo con mayor precisión.",
-  },
-  {
-    title: "Desarrollador Frontend",
-    company: "Gestor de Proyectos - Universidad",
-    date: "Agosto 2024 - Diciembre 2024",
-    description:
-      "Interfaz web responsiva para que los estudiantes registren, organicen y visualicen el avance de sus tareas, integrada con una API en Django. Implementación de validaciones y elementos visuales que redujeron los errores en formularios. La plataforma se adoptó para gestionar múltiples proyectos durante el semestre.",
-  },
-];
+import { getLang } from "../i18n/utils";
+
+const EXPERIENCE = {
+  es: [
+    {
+      title: "Técnico Integral de Servicios",
+      company: "Tabasco OC",
+      date: "Junio 2026 - Presente",
+      description:
+        "Instalación y mantenimiento de servicios de fibra óptica y telecomunicaciones. Diagnóstico y solución de incidencias técnicas en campo, y ejecución de mantenimientos preventivos y correctivos verificando el correcto funcionamiento de los servicios.",
+    },
+    {
+      title: "Desarrollador Full Stack (Prácticas Profesionales)",
+      company: "Lawyers Cases - IngeSoftware",
+      date: "Octubre 2025 - Diciembre 2025",
+      description:
+        "Desarrollo de módulos frontend y backend para una aplicación de gestión de casos legales, integrando APIs, servicios y bases de datos. Soporte técnico y corrección de errores reportados por usuarios, además de mantenimiento y optimización del código con buenas prácticas y control de versiones con Git.",
+    },
+    {
+      title: "Desarrollador Web",
+      company: "Sistema de Inventario de Alimento para Peces - Fondo Ganadero",
+      date: "Abril 2025 - Julio 2025",
+      description:
+        "Aplicación web que automatiza el control de inventario de alimento para peces: registro de ingresos y consumos, clasificación por tipo de pellet, tamaño y lote, reportes en tiempo real, alertas de stock crítico y exportación a Excel. Reemplazó por completo los cuadernos físicos y redujo en más de un 90 % el tiempo de consulta del inventario.",
+    },
+    {
+      title: "Desarrollador Web",
+      company:
+        "Plataforma de Registro de Parámetros de Lagos - Fondo Ganadero",
+      date: "Enero 2025 - Abril 2025",
+      description:
+        "Aplicación web para registrar a diario el pH, la temperatura, el oxígeno y la turbidez de los lagos de cultivo de peces, con gráficos históricos en Chart.js. Redujo el tiempo de recolección y análisis de datos de más de 2 horas a menos de 10 minutos diarios y permite detectar anomalías y ajustar las condiciones de cultivo con mayor precisión.",
+    },
+    {
+      title: "Desarrollador Frontend",
+      company: "Gestor de Proyectos - Proyecto universitario",
+      date: "Agosto 2024 - Diciembre 2024",
+      description:
+        "Interfaz web responsiva para que los estudiantes registren, organicen y visualicen el avance de sus tareas, integrada con una API en Django. Implementación de validaciones y elementos visuales que redujeron los errores en formularios. La plataforma se adoptó para gestionar múltiples proyectos durante el semestre.",
+    },
+  ],
+  en: [
+    {
+      title: "Field Service Technician",
+      company: "Tabasco OC",
+      date: "June 2026 - Present",
+      description:
+        "Installation and maintenance of fiber optic and telecommunications services. On-site diagnosis and resolution of technical issues, plus preventive and corrective maintenance, verifying that services work correctly.",
+    },
+    {
+      title: "Full Stack Developer (Professional Internship)",
+      company: "Lawyers Cases - IngeSoftware",
+      date: "October 2025 - December 2025",
+      description:
+        "Developed frontend and backend modules for a legal case management application, integrating APIs, services and databases. Provided technical support and fixed user-reported bugs, and maintained and optimized the code using good practices and Git version control.",
+    },
+    {
+      title: "Web Developer",
+      company: "Fish Feed Inventory System - Fondo Ganadero",
+      date: "April 2025 - July 2025",
+      description:
+        "Web application that automates fish feed inventory control: stock intake and consumption records, classification by pellet type, size and batch, real-time reports, critical stock alerts and Excel export. It fully replaced paper notebooks and cut inventory lookup time by more than 90%.",
+    },
+    {
+      title: "Web Developer",
+      company: "Pond Parameter Logging Platform - Fondo Ganadero",
+      date: "January 2025 - April 2025",
+      description:
+        "Web application for daily logging of pH, temperature, oxygen and turbidity in fish farming ponds, with historical charts in Chart.js. It cut data collection and analysis time from more than 2 hours to less than 10 minutes a day, and makes it possible to detect anomalies and adjust farming conditions more precisely.",
+    },
+    {
+      title: "Frontend Developer",
+      company: "Project Manager - University project",
+      date: "August 2024 - December 2024",
+      description:
+        "Responsive web interface for students to record, organize and track the progress of their tasks, integrated with a Django API. Implemented validations and visual elements that reduced form errors. The platform was adopted to manage multiple projects during the semester.",
+    },
+  ],
+};
+
+const experience = EXPERIENCE[getLang(Astro.currentLocale)];
 ---
 
 <ol class="relative border-gray-200 border-s dark:border-gray-700">
   {
-    EXPERIENCE.map(({ title, company, date, description }) => (
+    experience.map(({ title, company, date, description }) => (
       <li class="ms-4 mb-10">
         <div class="absolute bg-gray-200 dark:bg-gray-700 mt-1.5 border border-white dark:border-gray-900 rounded-full w-3 h-3 -start-1.5" />
         <time class="opacity-60 mb-1 font-normal text-white text-sm leading-none">

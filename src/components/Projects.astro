@@ -1,4 +1,5 @@
 ---
+import { getLang } from "../i18n/utils";
 import Astroicon from "../icons/Astroicon.astro";
 import Boostrap from "../icons/Boostrap.astro";
 import CSS from "../icons/CSS.astro";
@@ -9,6 +10,27 @@ import Mysql from "../icons/Mysql.astro";
 import Tailwind from "../icons/Tailwind.astro";
 import Php from "../icons/Php.astro";
 import PostgreSQL from "../icons/PostgreSQL.astro";
+
+const lang = getLang(Astro.currentLocale);
+
+const TEXT = {
+  es: {
+    screenshot: (title: string, n?: number) =>
+      `Captura ${n ? `${n} ` : ""}de ${title}`,
+    enlarge: "Ampliar",
+    modal: "Vista ampliada de la captura",
+    prev: "Captura anterior",
+    next: "Captura siguiente",
+  },
+  en: {
+    screenshot: (title: string, n?: number) =>
+      `Screenshot ${n ? `${n} ` : ""}of ${title}`,
+    enlarge: "Enlarge",
+    modal: "Enlarged screenshot",
+    prev: "Previous screenshot",
+    next: "Next screenshot",
+  },
+}[lang];
 
 // Solo importan `name` e `icon`. Los colores de fondo ya no se usan.
 const TAGS = {
@@ -30,18 +52,28 @@ const TAGS = {
 const PROJECTS = [
   {
     // Oct 2025 - Dic 2025
-    title: "Lawyers Cases - Gestión de Casos Legales",
-    description:
-      "Aplicación web para la gestión de casos legales, desarrollada durante mis prácticas profesionales en IngeSoftware. Participé en el desarrollo de módulos frontend y backend, integrando servicios y bases de datos para nuevas funcionalidades. También brindé soporte técnico, corrigiendo errores reportados por los usuarios, y colaboré en el mantenimiento y la optimización del código con buenas prácticas y control de versiones con Git.",
+    title: {
+      es: "Lawyers Cases - Gestión de Casos Legales",
+      en: "Lawyers Cases - Legal Case Management",
+    },
+    description: {
+      es: "Aplicación web para la gestión de casos legales, desarrollada durante mis prácticas profesionales en IngeSoftware. Participé en el desarrollo de módulos frontend y backend, integrando servicios y bases de datos para nuevas funcionalidades. También brindé soporte técnico, corrigiendo errores reportados por los usuarios, y colaboré en el mantenimiento y la optimización del código con buenas prácticas y control de versiones con Git.",
+      en: "Web application for legal case management, developed during my professional internship at IngeSoftware. I took part in developing frontend and backend modules, integrating services and databases for new features. I also provided technical support, fixing user-reported bugs, and helped maintain and optimize the code using good practices and Git version control.",
+    },
     images: [],
     tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.Php, TAGS.PostgreSQL],
   },
 
   {
     // Abr 2025 - Jul 2025
-    title: "Sistema de Inventario de Alimento para Piscicultura",
-    description:
-      "Aplicación diseñada para automatizar el control de bultos de alimento en operaciones piscícolas, permitiendo registrar ingresos, consumos y generar reportes en tiempo real. La interfaz organiza los productos por tipo de pellet, facilitando el seguimiento por tamaño y lote. Incluye alertas automáticas de bajo stock y opciones de exportación a Excel para mejorar la trazabilidad. El sistema elimina el uso de cuadernos físicos y agiliza la consulta y gestión del inventario diario.",
+    title: {
+      es: "Sistema de Inventario de Alimento para Piscicultura",
+      en: "Feed Inventory System for Fish Farming",
+    },
+    description: {
+      es: "Aplicación diseñada para automatizar el control de bultos de alimento en operaciones piscícolas, permitiendo registrar ingresos, consumos y generar reportes en tiempo real. La interfaz organiza los productos por tipo de pellet, facilitando el seguimiento por tamaño y lote. Incluye alertas automáticas de bajo stock y opciones de exportación a Excel para mejorar la trazabilidad. El sistema elimina el uso de cuadernos físicos y agiliza la consulta y gestión del inventario diario.",
+      en: "Application designed to automate the control of feed bags in fish farming operations, recording stock intake and consumption and generating real-time reports. The interface organizes products by pellet type, making it easy to track them by size and batch. It includes automatic low-stock alerts and Excel export to improve traceability. The system replaces paper notebooks and speeds up daily inventory lookup and management.",
+    },
     images: [
       "/projects/inicio.webp",
       "/projects/panel.webp",
@@ -56,19 +88,28 @@ const PROJECTS = [
 
   {
     // Ene 2025 - Abr 2025
-    title:
-      "Aplicación Web para Registro de Parámetros de Lagos en Piscicultura",
-    description:
-      "Aplicación desarrollada para registrar diariamente valores de pH, temperatura, oxígeno disuelto y turbidez en lagos piscícolas. Incluye una vista con gráficos históricos generados con Chart.js para analizar la evolución de los parámetros y detectar variaciones críticas. El sistema reduce tareas manuales de monitoreo de más de 2 horas a menos de 10 minutos al día, facilitando un control ambiental más ágil y preciso en el cultivo.",
+    title: {
+      es: "Aplicación Web para Registro de Parámetros de Lagos en Piscicultura",
+      en: "Web Application for Logging Fish Pond Parameters",
+    },
+    description: {
+      es: "Aplicación desarrollada para registrar diariamente valores de pH, temperatura, oxígeno disuelto y turbidez en lagos piscícolas. Incluye una vista con gráficos históricos generados con Chart.js para analizar la evolución de los parámetros y detectar variaciones críticas. El sistema reduce tareas manuales de monitoreo de más de 2 horas a menos de 10 minutos al día, facilitando un control ambiental más ágil y preciso en el cultivo.",
+      en: "Application developed to record daily pH, temperature, dissolved oxygen and turbidity values in fish ponds. It includes a view with historical charts built with Chart.js to analyze how the parameters evolve and detect critical variations. The system reduces manual monitoring from more than 2 hours to less than 10 minutes a day, enabling faster and more precise environmental control.",
+    },
     images: ["/projects/parametros_main.webp"],
     tags: [TAGS.HTML, TAGS.CSS, TAGS.JavaScript, TAGS.TailwindCSS, TAGS.Mysql],
   },
 
   {
     // Ago 2024 - Dic 2024
-    title: "Gestor de Proyectos",
-    description:
-      "Aplicación web desarrollada con Django para organizar y gestionar proyectos de manera eficiente. Permite crear, supervisar y visualizar el progreso de proyectos en tiempo real, con una interfaz intuitiva y responsive diseñada con Bootstrap. Ideal para equipos que buscan simplicidad y control en sus procesos.",
+    title: {
+      es: "Gestor de Proyectos",
+      en: "Project Manager",
+    },
+    description: {
+      es: "Aplicación web desarrollada con Django para organizar y gestionar proyectos de manera eficiente. Permite crear, supervisar y visualizar el progreso de proyectos en tiempo real, con una interfaz intuitiva y responsive diseñada con Bootstrap. Ideal para equipos que buscan simplicidad y control en sus procesos.",
+      en: "Web application built with Django to organize and manage projects efficiently. It lets users create, supervise and view project progress in real time, with an intuitive, responsive interface designed with Bootstrap. Ideal for teams looking for simplicity and control in their processes.",
+    },
     images: ["/projects/gestorproyectos.webp"],
     tags: [
       TAGS.HTML,
@@ -162,17 +203,20 @@ const PROJECTS = [
   class="modal-bg"
   role="dialog"
   aria-modal="true"
-  aria-label="Vista ampliada de la captura"
+  aria-label={TEXT.modal}
 >
-  <button type="button" id="modal-prev" class="modal-nav" aria-label="Captura anterior" hidden>‹</button>
+  <button type="button" id="modal-prev" class="modal-nav" aria-label={TEXT.prev} hidden>‹</button>
   <img id="modal-img" class="modal-img" alt="" />
-  <button type="button" id="modal-next" class="modal-nav" aria-label="Captura siguiente" hidden>›</button>
+  <button type="button" id="modal-next" class="modal-nav" aria-label={TEXT.next} hidden>›</button>
   <span id="modal-count" class="modal-count" hidden></span>
 </div>
 
 <div>
   {
-    PROJECTS.map(({ title, description, images, tags }, projectIndex) => {
+    PROJECTS.map((project, projectIndex) => {
+      const { images, tags } = project;
+      const title = project.title[lang];
+      const description = project.description[lang];
       const [main, ...rest] = images;
       const restCols =
         rest.length === 1
@@ -213,13 +257,13 @@ const PROJECTS = [
                 class="group block border border-white/10 focus-visible:outline-2 focus-visible:outline-green-300 rounded-lg overflow-hidden cursor-zoom-in"
                 data-img={main}
                 data-group={projectIndex}
-                data-alt={`Captura de ${title}`}
-                aria-label={`Ampliar captura de ${title}`}
+                data-alt={TEXT.screenshot(title)}
+                aria-label={`${TEXT.enlarge}: ${TEXT.screenshot(title)}`}
               >
                 <img
                   class="w-full aspect-[4/3] object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                   src={main}
-                  alt={`Captura de ${title}`}
+                  alt={TEXT.screenshot(title)}
                   loading="lazy"
                 />
               </button>
@@ -232,13 +276,13 @@ const PROJECTS = [
                       class="group block border border-white/10 focus-visible:outline-2 focus-visible:outline-green-300 rounded-lg overflow-hidden cursor-zoom-in"
                       data-img={img}
                       data-group={projectIndex}
-                      data-alt={`Captura ${i + 2} de ${title}`}
-                      aria-label={`Ampliar captura ${i + 2} de ${title}`}
+                      data-alt={TEXT.screenshot(title, i + 2)}
+                      aria-label={`${TEXT.enlarge}: ${TEXT.screenshot(title, i + 2)}`}
                     >
                       <img
                         class="w-full aspect-video object-cover object-top group-hover:scale-[1.05] transition-transform duration-300"
                         src={img}
-                        alt={`Captura ${i + 2} de ${title}`}
+                        alt={TEXT.screenshot(title, i + 2)}
                         loading="lazy"
                       />
                     </button>
